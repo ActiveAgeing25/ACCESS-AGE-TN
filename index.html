@@ -12,22 +12,20 @@
    ========================================================================= */
 var CONFIG = {
 
-  // ---- Workshop 1 (lunedì 14 – mercoledì 16 dicembre)
+  // ---- Workshop 1 (lunedì 14 – giovedì 17 dicembre)
   video1: "materiali/video-workshop-1.mp4",  // video del workshop 1 (file nella cartella materiali)
-  questionario1: "",        // link per rispondere al questionario 1
-  workshop1Chiuso: false,   // true mercoledì 16 a fine giornata
+  formulario1: "",        // link per rispondere al formulario di consultazione 1
+  workshop1Chiuso: false,   // true giovedì 17 a fine giornata
 
-  // ---- Workshop 2 (giovedì 17 – lunedì 21 dicembre, ore 12)
-  workshop2Aperto: false,   // true giovedì 17, dopo aver caricato video e scheda di lettura del workshop 2
-  video2: "",               // giovedì 17: "materiali/video-workshop-2.mp4"
-  questionario2: "",        // link per rispondere al questionario 2
-  workshop2Chiuso: false,   // true lunedì 21 alle 12
+  // ---- Workshop 2 (venerdì 18 – martedì 22 dicembre)
+  workshop2Aperto: false,   // true venerdì 18, dopo aver caricato video e scheda di lettura del workshop 2
+  video2: "",               // venerdì 18: "materiali/video-workshop-2.mp4"
+  formulario2: "",        // link per rispondere al formulario di consultazione 2
+  workshop2Chiuso: false,   // true martedì 22 a fine giornata
 
-  // ---- Webinar finale (martedì 22 dicembre)
-  webinar: "",              // link al webinar in diretta ("" se non si fa)
-  oraWebinar: "",           // per esempio "alle ore 11"
-  video3: "",               // "materiali/video-restituzione.mp4" se si fa il video di restituzione
-  sintesiPronta: false,     // true dopo aver caricato materiali/sintesi-finale.pdf
+  // ---- Webinar finale (tra il 28 e il 30 dicembre): video di circa 15 minuti e scheda di lettura
+  webinarPronto: false,     // true dopo aver caricato video e scheda di lettura del webinar finale
+  video3: "",               // "materiali/video-webinar-finale.mp4"
 
   // ---- Contatti
   contattoNome: "Francesco Marcaletti, Università di Saragozza",
@@ -38,7 +36,7 @@ var CONFIG = {
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
 <title>ACCESS-AGE TN – Progettiamo insieme l'azione pilota</title>
-<meta name="description" content="Due workshop online e un webinar finale per il Tavolo provinciale per l'age management e l'invecchiamento attivo, dal 14 al 22 dicembre 2026.">
+<meta name="description" content="Due workshop online e un webinar finale per il Tavolo provinciale per l'age management e l'invecchiamento attivo, dal 14 al 30 dicembre 2026.">
 <style>
 :root {
   --petrolio: #1F4E5F;
@@ -76,6 +74,11 @@ a:focus-visible, summary:focus-visible {
 /* ---------- testata ---------- */
 .testata { background: var(--petrolio); color: #fff; padding: 2.2rem 0 2.4rem; }
 .testata a { color: #fff; }
+/* logo dell'Università di Saragozza: versione bianca sullo sfondo scuro, a colori nella stampa */
+.marchio { margin: 0 0 1.8rem; line-height: 0; }
+.marchio img { display: inline-block; height: 3.4rem; width: auto; max-width: 100%; }
+.marchio .piastra { display: inline-block; background: #fff; padding: .45rem .75rem; border-radius: .4rem; }
+.marchio .su-chiaro { display: none; }
 .progetto { margin: 0 0 2.2rem; font-size: 1rem; line-height: 1.35; }
 .progetto strong { display: block; font-size: 1.15rem; letter-spacing: .01em; }
 h1 { margin: 0 0 1rem; font-size: clamp(2.1rem, 6.2vw, 3.3rem); line-height: 1.08; letter-spacing: -.012em; font-weight: 700; max-width: 16ch; }
@@ -151,6 +154,7 @@ footer p { margin: 0 0 .7rem; max-width: 40rem; }
 footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
 
 @media (max-width: 34rem) {
+  .marchio img { height: 2.8rem; }
   body { font-size: 1.08rem; }
   .fermate { grid-template-columns: 1fr; gap: 1.05rem; margin-top: 2rem; }
   .fermate::before { top: .6rem; bottom: 2.3rem; left: .52rem; right: auto; width: 4px; height: auto; }
@@ -161,6 +165,8 @@ footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
 }
 @media print {
   .testata { background: none; color: #000; padding-bottom: 1rem; }
+  .marchio .su-scuro, .marchio .piastra { display: none; }
+  .marchio .su-chiaro { display: inline-block; }
   .testata a, a { color: #000; }
   .fermate::before, .fermate li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   details.testo > div { display: none; }
@@ -178,13 +184,14 @@ footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
 
 <header class="testata">
   <div class="colonna">
+
     <p class="progetto"><strong>ACCESS-AGE TN</strong> Accessibilità universale delle persone anziane in provincia di Trento</p>
     <h1>Progettiamo insieme l'azione pilota</h1>
     <p class="sommario">Due workshop online e un webinar finale per il Tavolo provinciale per l'age management e l'invecchiamento attivo. Ogni workshop si segue quando si vuole, entro la scadenza, e richiede circa 20&nbsp;minuti.</p>
     <ol class="fermate">
-      <li><a href="#workshop-1"><span class="quando">14–16 dicembre</span><span class="cosa">Workshop 1: scegliere</span></a></li>
-      <li><a href="#workshop-2"><span class="quando">17–21 dicembre</span><span class="cosa">Workshop 2: costruire</span></a></li>
-      <li><a href="#webinar-finale"><span class="quando">22 dicembre</span><span class="cosa">Webinar finale: i risultati</span></a></li>
+      <li><a href="#workshop-1"><span class="quando">14–17 dicembre</span><span class="cosa">Workshop 1: scegliere</span></a></li>
+      <li><a href="#workshop-2"><span class="quando">18–22 dicembre</span><span class="cosa">Workshop 2: costruire</span></a></li>
+      <li><a href="#webinar-finale"><span class="quando">28–30 dicembre</span><span class="cosa">Webinar finale: i risultati</span></a></li>
     </ol>
     <p class="scarica-programma"><a href="materiali/programma.pdf">Scarica il programma (PDF, una pagina)</a></p>
   </div>
@@ -206,18 +213,18 @@ footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
                 <a class="azione non-pronto" data-link="video1"><span class="titolo">Guarda il video del workshop 1: gli ostacoli e quattro opzioni</span><span class="meta">4 minuti, con sottotitoli</span><span class="avviso">Disponibile a breve</span></a>
                 <details class="testo"><summary>Leggi il testo del video</summary><div>
           <p>Buongiorno a tutti e a tutte. Questo è il primo dei due workshop dello studio che l'Università di Saragozza realizza per la Provincia autonoma di Trento sull'accessibilità per le persone anziane. Il responsabile scientifico è Francesco Marcaletti. Per rispettare i tempi, i testi del gruppo di ricerca sono letti da una voce sintetica.</p>
-          <p>I due workshop si svolgono online, in forma asincrona: ciascuno partecipa quando può. In questo primo workshop vi chiediamo tre cose: guardare questo video, leggere la scheda di lettura e rispondere al questionario. Bastano circa venti minuti, entro mercoledì 16 dicembre. Le vostre risposte aprono il secondo workshop, da giovedì 17.</p>
-          <p>Che cosa abbiamo fatto finora? Abbiamo analizzato 324 studi europei sugli ostacoli che le persone anziane incontrano quando cercano di usare un servizio, uno spazio, un'attività. Poi abbiamo ascoltato chi conosce il territorio: l'azienda sanitaria, Spazio Argento e il sindacato dei pensionati SPI CGIL.</p>
+          <p>I due workshop si svolgono online, in forma asincrona: ciascuno partecipa quando può. In questo primo workshop vi chiediamo tre cose: guardare questo video, leggere la scheda di lettura e rispondere al formulario di consultazione. Bastano circa venti minuti, entro giovedì 17 dicembre. Le vostre risposte aprono il secondo workshop, da venerdì 18.</p>
+          <p>Che cosa abbiamo fatto finora? Abbiamo analizzato 324 studi europei sugli ostacoli che le persone anziane incontrano quando cercano di usare un servizio, uno spazio, un'attività. Poi, con le interviste, abbiamo ascoltato chi conosce il territorio: l'azienda sanitaria, Spazio Argento e il sindacato dei pensionati SPI CGIL.</p>
           <p>Il primo risultato è questo. Quattro ostacoli su cinque non nascono dalla persona: nascono da come sono organizzati i servizi, dall'ambiente, dalle regole, dalle relazioni. Vuol dire che si può intervenire.</p>
           <p>Mettendo insieme studi e interviste, vediamo cinque priorità. La prima: l'informazione, cioè non sapere che un servizio esiste o come chiederlo. La seconda: l'organizzazione e le procedure. La terza: il territorio e la mobilità, cioè le distanze e i collegamenti nelle valli e nelle frazioni. La quarta: le relazioni, cioè la solitudine di chi non ha nessuno che lo aiuti. La quinta: il digitale, che richiede un aiuto continuo.</p>
-          <p>Un punto è tornato in tutte e tre le interviste. Molte persone anziane non sanno che un servizio esiste. L'informazione arriva dal vicino, dal medico, dall'infermiera, da un familiare. Chi è solo, e non ha questi agganci, resta fuori.</p>
+          <p>Un punto è tornato in tutte le interviste. Molte persone anziane non sanno che un servizio esiste. L'informazione arriva dal vicino, dal medico, dall'infermiera, da un familiare. Chi è solo, e non ha questi agganci, resta fuori.</p>
           <p>Per affrontare questi ostacoli vi proponiamo quattro opzioni, ricavate da dodici esperienze, europee e italiane, che abbiamo studiato in dettaglio. Una premessa. Quasi nessuna di queste esperienze ha prove solide di efficacia: sono soluzioni già sperimentate, non garanzie. E spesso hanno lo stesso limite: le persone più isolate sono le meno raggiunte, se nessuno va verso di loro.</p>
           <p>Opzione A: orientamento di prossimità ai servizi sociali e sanitari. L'idea è portare l'informazione dove le persone già si trovano: dal medico, in farmacia, al circolo, nella propria frazione. Si ispira agli sportelli France services, all'infermiere di comunità sperimentato in alcune valli delle Alpi e a una cooperativa olandese che, in un paese di poco più di duemila abitanti, tiene uno sportello e organizza volontari.</p>
           <p>Opzione B: accompagnamento e trasporto con volontari. In Slovenia l'organizzazione Sopotniki porta gratuitamente le persone anziane alle visite, in farmacia, a fare la spesa, con autisti volontari. Si prenota per telefono.</p>
           <p>Opzione C: le persone anziane decidono. A Manchester gruppi di residenti anziani hanno analizzato il proprio quartiere e deciso piccoli interventi, con un piccolo fondo a disposizione.</p>
           <p>Opzione D: natura accessibile. In Svizzera 87 sentieri sono classificati per difficoltà e descritti in schede: chi cammina con fatica sa prima che cosa troverà.</p>
-          <p>Qual è la nostra proposta? L'opzione A, per due ragioni. Risponde al problema indicato in tutte e tre le interviste. E può appoggiarsi a ciò che esiste già, a cominciare da Spazio Argento. Dall'opzione B riprenderemmo l'accompagnamento.</p>
-          <p>Ma la scelta è vostra. Nel questionario vi chiediamo quale opzione preferite, che cosa aggiungereste dalle altre, quanto vi sembrano utili e realizzabili. Bastano otto minuti. La scadenza è mercoledì 16 dicembre. Giovedì 17, nel secondo workshop, vi presentiamo gli esiti e una proposta da mettere a punto insieme. Grazie.</p>
+          <p>Qual è la nostra proposta? L'opzione A, per due ragioni. Risponde al problema indicato in tutte le interviste. E può appoggiarsi a ciò che esiste già, a cominciare da Spazio Argento. Dall'opzione B riprenderemmo l'accompagnamento.</p>
+          <p>Ma la scelta è vostra. Nel formulario di consultazione vi chiediamo quale opzione preferite, che cosa aggiungereste dalle altre, quanto vi sembrano utili e realizzabili. Bastano otto minuti. La scadenza è giovedì 17 dicembre. Venerdì 18, nel secondo workshop, vi presentiamo gli esiti e una proposta da mettere a punto insieme. Grazie.</p>
                 </div></details>
               </li>
             </ul>
@@ -229,17 +236,17 @@ footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
             </ul>
           </li>
           <li>
-            <h3>Rispondete al questionario <span class="tempo">(8 minuti)</span></h3>
-            <a class="azione principale non-pronto" data-link="questionario1" data-chiusa="workshop1Chiuso"><span class="titolo">Rispondi al questionario 1</span><span class="meta">Anonimo, entro mercoledì 16 dicembre</span><span class="avviso">Disponibile da lunedì 14 dicembre</span></a>
+            <h3>Rispondete al formulario di consultazione <span class="tempo">(8 minuti)</span></h3>
+            <a class="azione principale non-pronto" data-link="formulario1" data-chiusa="workshop1Chiuso"><span class="titolo">Rispondi al formulario di consultazione 1</span><span class="meta">Anonimo, entro giovedì 17 dicembre</span><span class="avviso">Disponibile da lunedì 14 dicembre</span></a>
           </li>
         </ol>
       </section>
 
       <section class="tappa attesa" id="workshop-2" aria-labelledby="t2">
         <h2 id="t2"><span class="numero">Workshop 2</span> Costruire l'azione pilota</h2>
-        <p class="stato" data-stato="2"><span class="entro">Si apre giovedì 17 dicembre, dalle ore 14</span></p>
+        <p class="stato" data-stato="2"><span class="entro">Si apre venerdì 18 dicembre</span></p>
         <p class="intro">Che cosa è emerso dal workshop 1 e la proposta di azione pilota da mettere a punto: componenti, territorio, chi coordina, come raggiungere le persone sole.</p>
-        <p class="attesa-nota" data-se-non="workshop2Aperto">I materiali del workshop 2 compaiono qui giovedì 17 dicembre, con gli esiti del workshop 1.</p>
+        <p class="attesa-nota" data-se-non="workshop2Aperto">I materiali del workshop 2 compaiono qui venerdì 18 dicembre, con gli esiti del workshop 1.</p>
         <ol class="passi" data-se="workshop2Aperto" hidden>
           <li>
             <h3>Guardate il video <span class="tempo">(4 minuti)</span></h3>
@@ -259,22 +266,36 @@ footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
             </ul>
           </li>
           <li>
-            <h3>Rispondete al questionario <span class="tempo">(10 minuti)</span></h3>
-            <a class="azione principale non-pronto" data-link="questionario2" data-chiusa="workshop2Chiuso"><span class="titolo">Rispondi al questionario 2</span><span class="meta">Anonimo, entro lunedì 21 dicembre alle 12</span><span class="avviso">Disponibile a breve</span></a>
+            <h3>Rispondete al formulario di consultazione <span class="tempo">(10 minuti)</span></h3>
+            <a class="azione principale non-pronto" data-link="formulario2" data-chiusa="workshop2Chiuso"><span class="titolo">Rispondi al formulario di consultazione 2</span><span class="meta">Anonimo, entro martedì 22 dicembre</span><span class="avviso">Disponibile a breve</span></a>
           </li>
         </ol>
       </section>
 
       <section class="tappa attesa" id="webinar-finale" aria-labelledby="t3">
         <h2 id="t3"><span class="numero">Webinar finale</span> I risultati</h2>
-        <p class="stato" data-stato="3"><span class="entro">Martedì 22 dicembre</span></p>
-        <p class="intro">Che cosa è emerso dai due workshop e come cambia la proposta di azione pilota.</p>
-        <p class="attesa-nota" data-se-non="webinarPronto">Il link al webinar e i risultati compaiono qui martedì 22 dicembre.</p>
-        <ul class="azioni" data-se="webinarPronto" hidden>
-          <li data-se="webinar" hidden><a class="azione principale non-pronto" data-link="webinar"><span class="titolo">Partecipa al webinar finale</span><span class="meta">Martedì 22 dicembre<span data-testo="oraWebinar" data-prefisso=" "></span>, 45 minuti</span><span class="avviso">Disponibile a breve</span></a></li>
-          <li data-se="video3" hidden><a class="azione non-pronto" data-link="video3"><span class="titolo">Guarda il video di restituzione: che cosa avete deciso</span><span class="meta">2 minuti, con sottotitoli</span><span class="avviso">Disponibile a breve</span></a></li>
-          <li data-se="sintesiPronta" hidden><a class="azione" href="materiali/sintesi-finale.pdf"><span class="titolo">Scarica la sintesi finale</span><span class="meta">PDF</span></a></li>
-        </ul>
+        <p class="stato" data-stato="3"><span class="entro">Tra il 28 e il 30 dicembre</span></p>
+        <p class="intro">Un video di circa 15 minuti e una scheda di lettura: che cosa è emerso dai due workshop e come potrebbe essere realizzata l'azione pilota.</p>
+        <p class="attesa-nota" data-se-non="webinarPronto">Il video e la scheda di lettura del webinar finale compaiono qui tra il 28 e il 30 dicembre.</p>
+        <ol class="passi" data-se="webinarPronto" hidden>
+          <li>
+            <h3>Guardate il video <span class="tempo">(circa 15 minuti)</span></h3>
+            <ul class="azioni">
+              <li>
+                <a class="azione non-pronto" data-link="video3"><span class="titolo">Guarda il video del webinar finale: i risultati</span><span class="meta">Circa 15 minuti, con sottotitoli</span><span class="avviso">Disponibile a breve</span></a>
+                <details class="testo"><summary>Leggi il testo del video</summary><div>
+
+                </div></details>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <h3>Leggete la scheda di lettura</h3>
+            <ul class="azioni">
+              <li><a class="azione" href="materiali/scheda-lettura-webinar-finale.pdf"><span class="titolo">Scarica la scheda di lettura del webinar finale</span><span class="meta">PDF: i risultati e l'azione pilota</span></a></li>
+            </ul>
+          </li>
+        </ol>
       </section>
 
     </div>
@@ -285,12 +306,12 @@ footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
   <div class="colonna">
     <h2 id="dom">Domande frequenti</h2>
     <details><summary>Chi può partecipare?</summary><p>I componenti del Tavolo provinciale per l'age management e l'invecchiamento attivo e l'Ufficio coesione territoriale della Provincia. Ciascuno risponde per la propria esperienza; se preferite, potete concordare le risposte all'interno della vostra organizzazione.</p></details>
-    <details><summary>I questionari sono anonimi?</summary><p>Sì. Non chiediamo nome né indirizzo email e riportiamo le risposte solo in forma aggregata. Nelle risposte aperte vi chiediamo di non scrivere dati personali, vostri o di altre persone.</p></details>
-    <details><summary>Come si svolgono i workshop?</summary><p>Online e in forma asincrona: ciascuno partecipa quando può, entro la scadenza. Ogni workshop ha tre passi: guardare il video, leggere la scheda di lettura, rispondere al questionario. Le risposte al primo workshop preparano il secondo.</p></details>
-    <details><summary>Ho poco tempo: qual è il minimo?</summary><p>Leggere la scheda di lettura e rispondere al questionario: una quindicina di minuti per workshop. Il video dice le stesse cose della scheda, a voce.</p></details>
+    <details><summary>I formulari di consultazione sono anonimi?</summary><p>Sì. Non chiediamo nome né indirizzo email e riportiamo le risposte solo in forma aggregata. Nelle risposte aperte vi chiediamo di non scrivere dati personali, vostri o di altre persone.</p></details>
+    <details><summary>Come si svolgono i workshop?</summary><p>Online e in forma asincrona: ciascuno partecipa quando può, entro la scadenza. Ogni workshop ha tre passi: guardare il video, leggere la scheda di lettura, rispondere al formulario di consultazione. Le risposte al primo workshop preparano il secondo.</p></details>
+    <details><summary>Ho poco tempo: qual è il minimo?</summary><p>Leggere la scheda di lettura e rispondere al formulario di consultazione: una quindicina di minuti per workshop. Il video dice le stesse cose della scheda, a voce.</p></details>
     <details><summary>Chi parla nei video?</summary><p>Una voce sintetica legge i testi preparati dal gruppo di ricerca dell'Università di Saragozza. L'abbiamo usata per rispettare i tempi dei workshop. I video hanno i sottotitoli.</p></details>
     <details><summary>Non riesco a vedere i video. Come faccio?</summary><p>Sotto ogni video trovate il testo completo e il link per scaricarlo. La scheda di lettura in PDF contiene le stesse informazioni.</p></details>
-    <details><summary>Che cosa succede dopo il 22 dicembre?</summary><p>Il disegno dell'azione pilota, con i risultati dei due workshop, viene consegnato alla Provincia autonoma di Trento. La decisione di realizzarla spetta alla Provincia, sentito il Tavolo.</p></details>
+    <details><summary>Che cosa succede dopo il webinar finale?</summary><p>Il disegno dell'azione pilota, con i risultati dei due workshop, viene consegnato alla Provincia autonoma di Trento. La decisione di realizzarla spetta alla Provincia, sentito il Tavolo.</p></details>
     <details><summary>A chi posso scrivere?</summary><p><span data-testo="contattoNome">Francesco Marcaletti, Università di Saragozza</span>: <a data-mail="contattoEmail" href="mailto:fmarcaletti@unizar.es">fmarcaletti@unizar.es</a></p></details>
   </div>
 </section>
@@ -299,7 +320,7 @@ footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
   <div class="colonna">
     <p class="chi">ACCESS-AGE TN è uno studio dell'Università di Saragozza per la Provincia autonoma di Trento, Ufficio coesione territoriale.</p>
     <p>Deliberazione della Giunta provinciale n. 177 del 13 febbraio 2026. CUP C49I25003260003. Codice di progetto OTRI 2026/0336.</p>
-    <p>Questa pagina non usa cookie né strumenti di analisi. È ospitata su GitHub Pages, che registra l'indirizzo IP di chi la visita per ragioni di sicurezza. I video sono su questa pagina; i questionari si aprono su Google Moduli.</p>
+    <p>Questa pagina non usa cookie né strumenti di analisi. È ospitata su GitHub Pages, che registra l'indirizzo IP di chi la visita per ragioni di sicurezza. I video sono su questa pagina; i formulari di consultazione si aprono su Google Moduli.</p>
     <p>Voce sintetica dei video: Piper, voce «serena» (dati di addestramento con licenza CC BY 4.0).</p>
   </div>
 </footer>
@@ -309,7 +330,6 @@ footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
   var C = window.CONFIG || {};
   function testo(k) { return typeof C[k] === 'string' ? C[k].trim() : ''; }
   function vero(k) {
-    if (k === 'webinarPronto') return testo('webinar') !== '' || testo('video3') !== '' || C.sintesiPronta === true;
     if (typeof C[k] === 'string') return testo(k) !== '';
     return C[k] === true;
   }
@@ -320,7 +340,7 @@ footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
     var k = el.getAttribute('data-link');
     var chiusa = el.getAttribute('data-chiusa');
     if (chiusa && vero(chiusa)) {
-      el.querySelector('.avviso').textContent = 'Il questionario è chiuso. Grazie a chi ha risposto.';
+      el.querySelector('.avviso').textContent = 'Il formulario di consultazione è chiuso. Grazie a chi ha risposto.';
       return;
     }
     if (testo(k) === '') return;
@@ -384,11 +404,11 @@ footer .chi { font-weight: 700; color: var(--petrolio-scuro); }
     sez.classList.add(classe);
     sez.querySelector('.stato .entro').textContent = frase;
   }
-  if (vero('workshop1Chiuso')) stato(1, 'chiusa', 'Chiuso mercoledì 16 dicembre');
-  else if (vero('questionario1')) stato(1, 'aperta', 'Aperto fino a mercoledì 16 dicembre');
-  if (vero('workshop2Chiuso')) stato(2, 'chiusa', 'Chiuso lunedì 21 dicembre');
-  else if (vero('workshop2Aperto')) stato(2, 'aperta', 'Aperto fino a lunedì 21 dicembre, ore 12');
-  if (vero('webinarPronto')) stato(3, 'aperta', 'Martedì 22 dicembre');
+  if (vero('workshop1Chiuso')) stato(1, 'chiusa', 'Chiuso giovedì 17 dicembre');
+  else if (vero('formulario1')) stato(1, 'aperta', 'Aperto fino a giovedì 17 dicembre');
+  if (vero('workshop2Chiuso')) stato(2, 'chiusa', 'Chiuso martedì 22 dicembre');
+  else if (vero('workshop2Aperto')) stato(2, 'aperta', 'Aperto fino a martedì 22 dicembre');
+  if (vero('webinarPronto')) stato(3, 'aperta', 'Online');
 })();
 </script>
 </body>
