@@ -21,11 +21,11 @@ var CONFIG = {
   workshop2Aperto: true,    // true venerdì 18, dopo aver caricato video e scheda di lettura del workshop 2
   video2: "materiali/video-workshop-2.mp4",               // venerdì 18: "materiali/video-workshop-2.mp4"
   formulario2: "https://docs.google.com/forms/d/e/1FAIpQLScR2NoRWzu_NqblLL1TZr6D-AH-ZB_lCVYI9JXn8WKTMKTP3A/viewform",        // link per rispondere al formulario di consultazione 2
-  workshop2Chiuso: false,   // true martedì 22 a fine giornata
+  workshop2Chiuso: true,    // true martedì 22 a fine giornata
 
-  // ---- Webinar finale (tra il 28 e il 30 dicembre): video di circa 15 minuti e scheda di lettura
-  webinarPronto: false,     // true dopo aver caricato video e scheda di lettura del webinar finale
-  video3: "",               // "materiali/video-webinar-finale.mp4"
+  // ---- Webinar finale (tra il 28 e il 30 dicembre): video di circa 12 minuti e scheda di lettura
+  webinarPronto: true,      // true dopo aver caricato video e scheda di lettura del webinar finale
+  video3: "materiali/video-webinar-finale.mp4",   // video del webinar finale (file nella cartella materiali)
 
   // ---- Contatti
   contattoNome: "Francesco Marcaletti, Università di Saragozza",
@@ -275,14 +275,14 @@ footer .chi { font-weight: 700; color: var(--blu-scuro); }
       <section class="tappa attesa" id="webinar-finale" aria-labelledby="t3">
         <h2 id="t3"><span class="numero">Webinar finale</span> I risultati</h2>
         <p class="stato" data-stato="3"><span class="entro">Tra il 28 e il 30 dicembre</span></p>
-        <p class="intro">Un video di circa 15 minuti e una scheda di lettura: che cosa è emerso dai due workshop e come potrebbe essere realizzata l'azione pilota.</p>
+        <p class="intro">Un video di circa 12 minuti e una scheda di lettura: che cosa è emerso dai due workshop e come potrebbe essere realizzata l'azione pilota.</p>
         <p class="attesa-nota" data-se-non="webinarPronto">Il video e la scheda di lettura del webinar finale compaiono qui tra il 28 e il 30 dicembre.</p>
         <ol class="passi" data-se="webinarPronto" hidden>
           <li>
-            <h3>Guardate il video <span class="tempo">(circa 15 minuti)</span></h3>
+            <h3>Guardate il video <span class="tempo">(circa 12 minuti)</span></h3>
             <ul class="azioni">
               <li>
-                <a class="azione non-pronto" data-link="video3"><span class="titolo">Guarda il video del webinar finale: i risultati</span><span class="meta">Circa 15 minuti, con sottotitoli</span><span class="avviso">Disponibile a breve</span></a>
+                <a class="azione non-pronto" data-link="video3"><span class="titolo">Guarda il video del webinar finale: i risultati</span><span class="meta">Circa 12 minuti, con sottotitoli</span><span class="avviso">Disponibile a breve</span></a>
                 <details class="testo"><summary>Leggi il testo del video</summary><div>
 
                 </div></details>
@@ -292,7 +292,7 @@ footer .chi { font-weight: 700; color: var(--blu-scuro); }
           <li>
             <h3>Leggete la scheda di lettura</h3>
             <ul class="azioni">
-              <li><a class="azione" href="materiali/scheda-lettura-webinar-finale.pdf"><span class="titolo">Scarica la scheda di lettura del webinar finale</span><span class="meta">PDF: i risultati e l'azione pilota</span></a></li>
+              <li><a class="azione" href="materiali/scheda-lettura-webinar-finale.pdf"><span class="titolo">Scarica la scheda di lettura del webinar finale</span><span class="meta">PDF, due pagine: i risultati e l'azione pilota</span></a></li>
             </ul>
           </li>
         </ol>
